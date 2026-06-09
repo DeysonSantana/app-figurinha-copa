@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const stadiumBackground = new Image();
     // URL estável com a imagem de um estádio de futebol vibrante e lotado
-    stadiumBackground.src = './img/estadio-ch.jpg   ';
+    stadiumBackground.src = './img/estadio-ch.jpg';
 
     // Garante a re-renderização assim que os assets externos forem baixados
     logoWorldCup.onload = renderSticker;
