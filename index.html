@@ -1,146 +1,137 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gerador de Figurinhas - Copa 2026</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,900;1,400&family=Teko:wght@600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="shortcut icon" href="/img/favicon.png" type="image/png" />
-  </head>
-  <body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Figurinhas Ultimate - Copa 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,900;1,400&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-normal" id="app-body">
     <header class="main-header">
-      <h1>GERADOR DE FIGURINHAS</h1>
-      <h2>COPA DO MUNDO 2026</h2>
+        <h1>GERADOR DE FIGURINHAS</h1>
+        <h2>EDITION ULTIMATE 2026</h2>
     </header>
 
     <main class="app-container">
-      <section class="control-panel">
-        <div class="panel-card">
-          <h3><span class="icon">⚙️</span> Personalize sua Figurinha</h3>
-          <form id="sticker-form" onsubmit="event.preventDefault()">
-            <div class="input-group">
-              <label for="player-name">Nome do Jogador</label>
-              <input
-                type="text"
-                id="player-name"
-                maxlength="18"
-                placeholder="Ex: SEU NOME"
-                autocomplete="off"
-              />
-              <span class="input-hint">Máximo de 18 caracteres</span>
+        <section class="control-panel">
+            <div class="panel-card">
+                <h3><span class="icon">⚙️</span> Painel de Engenharia</h3>
+                
+                <form id="sticker-form" onsubmit="event.preventDefault();">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="player-name">Nome do Jogador</label>
+                            <input type="text" id="player-name" maxlength="18" placeholder="Ex: DEYSON" autocomplete="off">
+                        </div>
+                        <div class="input-group">
+                            <label for="player-position">Posição</label>
+                            <select id="player-position">
+                                <option value="GOLEIRO">Goleiro</option>
+                                <option value="ZAGUEIRO">Zagueiro</option>
+                                <option value="LATERAL">Lateral</option>
+                                <option value="MEIO-CAMPO" selected>Meio-Campo</option>
+                                <option value="ATACANTE">Atacante</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="player-country">Seleção / País</label>
+                            <select id="player-country">
+                                <option value="BRA" selected>Brasil (BRA)</option>
+                                <option value="ARG">Argentina (ARG)</option>
+                                <option value="POR">Portugal (POR)</option>
+                                <option value="FRA">França (FRA)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="sticker-type">Tipo de Cromo</label>
+                            <select id="sticker-type">
+                                <option value="normal" selected>Normal (Seleção)</option>
+                                <option value="legendary">Lendária (Holo)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <h4 class="section-title">📊 Atributos do Atleta (0 a 99)</h4>
+                    <div class="skills-grid">
+                        <div class="input-group-skill">
+                            <label for="skill-rit">RIT (Ritmo)</label>
+                            <input type="number" id="skill-rit" min="0" max="99" value="85">
+                        </div>
+                        <div class="input-group-skill">
+                            <label for="skill-fin">FIN (Finalização)</label>
+                            <input type="number" id="skill-fin" min="0" max="99" value="78">
+                        </div>
+                        <div class="input-group-skill">
+                            <label for="skill-pas">PAS (Passe)</label>
+                            <input type="number" id="skill-pas" min="0" max="99" value="90">
+                        </div>
+                        <div class="input-group-skill">
+                            <label for="skill-dri">DRI (Drible)</label>
+                            <input type="number" id="skill-dri" min="0" max="99" value="88">
+                        </div>
+                        <div class="input-group-skill">
+                            <label for="skill-def">DEF (Defesa)</label>
+                            <input type="number" id="skill-def" min="0" max="99" value="65">
+                        </div>
+                        <div class="input-group-skill">
+                            <label for="skill-fis">FIS (Físico)</label>
+                            <input type="number" id="skill-fis" min="0" max="99" value="75">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Foto do Jogador</label>
+                        <div id="drop-zone" class="drop-zone">
+                            <input type="file" id="file-input" accept="image/*" hidden>
+                            <div class="drop-zone-prompt">
+                                <span class="upload-icon">📸</span>
+                                <p>Arraste a foto ou clique aqui</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="adjustments-group id-disabled" id="adjustments-panel">
+                        <div class="slider-control">
+                            <div class="slider-labels"><label for="zoom-slider">Zoom da Imagem</label><span id="zoom-val">100%</span></div>
+                            <input type="range" id="zoom-slider" min="10" max="300" value="100" disabled>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="export-format">Formato de Exportação</label>
+                        <select id="export-format">
+                            <option value="feed" selected>Quadrado Clássico / Card Único (1:1)</option>
+                            <option value="stories">Formato Instagram Stories (9:16)</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="btn-download" class="btn-primary">
+                        <span class="btn-text">GERAR E BAIXAR FIGURINHA</span>
+                        <div class="spinner hidden" id="btn-spinner"></div>
+                    </button>
+                </form>
             </div>
+        </section>
 
-            <div class="input-group">
-              <label for="player-position">Posição</label>
-              <select id="player-position">
-                <option value="TÉCNICO">TÉCNICO</option>
-                <option value="GOLEIRO">GOLEIRO</option>
-                <option value="ZAGUEIRO">ZAGUEIRO</option>
-                <option value="LATERAL DIREITO">LATERAL DIREITO</option>
-                <option value="LATERAL ESQUERDO">LATERAL ESQUERDO</option>
-                <option value="VOLANTE">VOLANTE</option>
-                <option value="MEIA DE LIGAÇAO" selected>
-                  MEIA DE LIGAÇAO
-                </option>
-                <option value="MEIA ATACANTE">MEIA ATACANTE</option>
-                <option value="CENTRO AVANTE">CENTRO AVANTE</option>
-                <option value="SEGUNDO ATACANTE">SEGUNDO ATACANTE</option>
-                <option value="PONTA DIREITA">PONTA DIREITA</option>
-                <option value="PONTA ESQUERDA">PONTA ESQUERDA</option>
-              </select>
+        <section class="preview-panel">
+            <div class="preview-wrapper">
+                <div class="sticker-preview-container">
+                    <canvas id="sticker-canvas" width="800" height="1100"></canvas>
+                </div>
+                <p class="preview-tip">💡 **Dica de UX:** Clique e arraste o mouse diretamente sobre a foto do jogador para reposicioná-la!</p>
             </div>
-
-            <div class="input-group">
-              <label>Foto do Jogador</label>
-              <div id="drop-zone" class="drop-zone">
-                <input type="file" id="file-input" accept="image/*" hidden />
-                <div class="drop-zone-prompt">
-                  <span class="upload-icon">📸</span>
-                  <p>Arrastar e soltar sua foto aqui</p>
-                  <span class="btn-secondary">Selecionar Arquivo</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="adjustments-group id-disabled" id="adjustments-panel">
-              <h4>Ajustes de Posição da Foto</h4>
-              <div class="slider-control">
-                <div class="slider-labels">
-                  <label for="zoom-slider">Zoom</label
-                  ><span id="zoom-val">100%</span>
-                </div>
-                <input
-                  type="range"
-                  id="zoom-slider"
-                  min="10"
-                  max="300"
-                  value="100"
-                  disabled
-                />
-              </div>
-              <div class="slider-control">
-                <div class="slider-labels">
-                  <label for="x-slider">Posição Horizontal (X)</label
-                  ><span id="x-val">0</span>
-                </div>
-                <input
-                  type="range"
-                  id="x-slider"
-                  min="-200"
-                  max="200"
-                  value="0"
-                  disabled
-                />
-              </div>
-              <div class="slider-control">
-                <div class="slider-labels">
-                  <label for="y-slider">Posição Vertical (Y)</label
-                  ><span id="y-val">0</span>
-                </div>
-                <input
-                  type="range"
-                  id="y-slider"
-                  min="-200"
-                  max="200"
-                  value="0"
-                  disabled
-                />
-              </div>
-            </div>
-
-            <button type="button" id="btn-download" class="btn-primary">
-              <span class="btn-text">GERAR E BAIXAR FIGURINHA</span>
-              <div class="spinner hidden" id="btn-spinner"></div>
-            </button>
-          </form>
-        </div>
-      </section>
-
-      <section class="preview-panel">
-        <div class="preview-wrapper">
-          <div class="sticker-preview-container">
-            <canvas id="sticker-canvas" width="800" height="1100"></canvas>
-          </div>
-          <p class="preview-tip">
-            ✨ Preview em tempo real. Ajuste os campos à esquerda para
-            atualizar.
-          </p>
-        </div>
-      </section>
+        </section>
     </main>
 
     <footer class="main-footer">
-      <p>
-        &copy; 2026 Gerador de Figurinhas de Futebol. Turma de Desenvolvimento
-        de Sistemas - 2025.60.13.
-      </p>
+        <p>&copy; 2026 Turma Técnica de Desenvolvimento Sistemas Web. Gerador de figurinhas da Copa</p>
     </footer>
     <script src="app.js"></script>
-  </body>
+</body>
 </html>
