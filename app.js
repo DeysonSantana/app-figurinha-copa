@@ -251,7 +251,7 @@ document.addEventListener("DOMContentLoaded", () => {
       stickerOffset.y = (1920 - 1100) / 2;
     }
 
-    ctx.clearRect(0, 0, W, H);
+    // ctx.clearRect(0, 0, W, H);
 
     // 2. DESENHO DO PLANO DE FUNDO ESTENDIDO (Caso Stories)
     if (currentFormat === "stories") {
